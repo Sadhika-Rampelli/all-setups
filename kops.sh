@@ -17,4 +17,13 @@ kops create cluster --name mustafa.k8s.local --zones us-east-1a,us-east-1b --mas
 kops update cluster --name mustafa.k8s.local --yes --admin
 
 // IF CREATE CLUSTER COMMAND IS NOT WORKING THEN YOU CAN USE THIS //
-kops create cluster --name raja.k8s.local --zones ap-southeast-2a --control-plane-count 1 --control-plane-size c7i-flex.large --control-plane-volume-size 30 --node-count 2 --node-size t3.micro --node-volume-size 20 --image ami-xxxxxxxxxxxxxxxxx
+kops create cluster 
+--name raja.k8s.local 
+--zones ap-southeast-2a 
+--control-plane-count 1 
+--control-plane-size c7i-flex.large 
+--control-plane-volume-size 30 
+--node-count 2 
+--node-size t3.micro 
+--node-volume-size 20 
+--image ami-xxxxxxxxxxxxxxxxx
