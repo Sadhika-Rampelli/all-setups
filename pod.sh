@@ -1,13 +1,13 @@
-apiVersion: V1
+apiVersion: v1
 kind: Pod
 metadata:
-  name: Pod-1
+  name: pod-1
   labels:
-      app: swiggy
-      client: tcs
-Spec: 
-    Container:
-        -name: cont-1
-           images: nginx
-            ports:
-                    - containerport: 80
+    app: swiggy
+    client: tcs
+spec:
+  containers:
+    - name: cont-1
+      image: nginx
+      ports:
+        - containerPort: 80
