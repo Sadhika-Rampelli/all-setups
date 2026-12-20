@@ -1,0 +1,88 @@
+Create a deployment
+
+# Imperative
+kubectl create deployment myapp --image=nginx:1.25
+kubectl create deployment myapp --image=nginx --replicas=3
+kubectl create deployment myapp --image=nginx --dry-run=client -o yaml > deploy.yaml   # generate YAML
+
+# Declarative (recommended)
+kubectl apply -f deploy.yaml
+kubectl apply -f ./folder/
+kubectl create -f deploy.yaml
+
+View deployments
+
+kubectl get deployments            # or: kubectl get deploy
+kubectl get deploy -o wide
+kubectl get deploy -n mynamespace
+kubectl get deploy --all-namespaces      # or -A
+kubectl get deploy myapp -o yaml
+kubectl describe deployment myapp
+kubectl get pods -l app=myapp            # pods of the deployment
+kubectl get rs                           # ReplicaSets
+kubectl get all
+
+Scale
+
+kubectl scale deployment myapp --replicas=5
+kubectl autoscale deployment myapp --min=2 --max=10 --cpu-percent=70
+kubectl get hpa
+
+Update (rolling update)
+
+kubectl set image deployment/myapp nginx=nginx:1.26
+kubectl set image deployment/myapp nginx=nginx:1.26 --record
+kubectl set env deployment/myapp ENV=prod
+kubectl set resources deployment/myapp --limits=cpu=500m,memory=512Mi
+kubectl edit deployment myapp
+kubectl patch deployment myapp -p '{"spec":{"replicas":4}}'
+kubectl apply -f deploy.yaml             # after editing the file
+
+Rollout management
+
+kubectl rollout status deployment/myapp
+kubectl rollout history deployment/myapp
+kubectl rollout history deployment/myapp --revision=2
+kubectl rollout undo deployment/myapp                  # rollback to previous
+kubectl rollout undo deployment/myapp --to-revision=2
+kubectl rollout pause deployment/myapp
+kubectl rollout resume deployment/myapp
+kubectl rollout restart deployment/myapp
+
+Expose (Service)
+
+kubectl expose deployment myapp --port=80 --target-port=8080 --type=ClusterIP
+kubectl expose deployment myapp --port=80 --type=NodePort
+kubectl expose deployment myapp --port=80 --type=LoadBalancer
+kubectl get svc
+
+Logs, debug, access
+
+kubectl logs deployment/myapp
+kubectl logs <pod-name> -f                 # follow
+kubectl logs <pod-name> --previous         # crashed container
+kubectl logs -l app=myapp --tail=50
+kubectl exec -it <pod-name> -- /bin/bash
+kubectl port-forward deployment/myapp 8080:80
+kubectl top pods
+kubectl top nodes
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+Delete
+
+kubectl delete deployment myapp
+kubectl delete -f deploy.yaml
+kubectl delete pod <pod-name>              # deployment recreates it
+
+Namespaces and context
+
+kubectl get ns
+kubectl create namespace dev
+kubectl config set-context --current --namespace=dev
+kubectl config get-contexts
+kubectl config use-context <name>
+
+
+
+
+
