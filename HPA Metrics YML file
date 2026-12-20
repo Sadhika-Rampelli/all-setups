@@ -23,3 +23,10 @@ spec:
 				target:
 					type: Utilization
 					averageUtilization: 80
+
+
+after writing yaml file then do these steps 
+```bash
+kubectl apply -f app-hpa.yaml
+kubectl get hpa app-hpa
+```
